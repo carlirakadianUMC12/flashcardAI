@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Belajar - Flashcard AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header id="nav" class="site-nav"></header>
+
+  <main class="page page-narrow">
+    <p id="pesan" class="pesan" role="status" hidden></p>
+
+    <div>
+        <p id="mode-label" class="eyebrow">Sesi belajar</p>
+        <h1 id="judul-sesi">Belajar hari ini</h1>
+      </div>
+      <label class="field-inline" for="pilih-deck">
+        Deck
+        <select id="pilih-deck">
+          <option value="">Semua deck</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="meter-wrap">
+      <div class="meter" role="progressbar" aria-label="Kemajuan sesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter">
+        <div id="meter-fill" class="meter-fill"></div>
+      </div>
+      <p id="progres" class="meta progres"></p>
+    </div>
+    <div id="kartu" class="stage" aria-live="polite"></div>
+    <p class="meta shortcut">Spasi untuk membalik kartu. Tekan 1 sampai 4 untuk menilai.</p>
+  </main>
+
+  <script src="/app.js"></script>
+  <script src="/study.js"></script>
+</body>
+</html>

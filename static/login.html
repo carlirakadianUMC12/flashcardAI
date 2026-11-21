@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk - Flashcard AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="login">
+  <div class="auth-shell">
+    <aside class="auth-art" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <span class="deco-a" data-icon="sparkles"></span><span class="deco-b" data-icon="star"></span><span class="deco-c" data-icon="layers"></span>
+      <div class="art-stack">
+        <span class="art-chip chip-a">Good: 6 hari lagi</span>
+        <div class="demo-flip">
+          <div class="demo-inner">
+            <div class="demo-face">Apa itu primary key?</div>
+            <div class="demo-face back">Kolom unik penanda tiap baris.</div>
+          </div>
+        </div>
+        <span class="art-chip chip-b">12 hari beruntun</span>
+      </div>
+      <h2>Ulangi kartu tepat sebelum kamu lupa.</h2>
+      <p>SM-2 menghitung jadwal ulasan untuk setiap kartu. Kamu cukup menjawab dan menilai.</p>
+    </aside>
+    <main class="auth-main">
+      <div class="auth-card">
+        <a class="brand" href="/">
+          <span class="logo" aria-hidden="true"></span>Flashcard AI
+        </a>
+        <h1>Masuk</h1>
+        <p class="lead">Lanjutkan dari kartu terakhirmu.</p>
+        <p id="pesan" class="pesan" role="status" hidden></p>
+        <form id="form-masuk">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" required>
+          <label for="password">Kata sandi</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+          <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+        </form>
+        <p class="auth-links"><a href="/forgot.html">Lupa kata sandi?</a><br>
+          Belum punya akun? <a href="/register.html">Daftar</a></p>
+      </div>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+  <script src="/auth.js"></script>
+</body>
+</html>

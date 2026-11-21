@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lupa kata sandi - Flashcard AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="forgot">
+  <div class="auth-shell">
+    <aside class="auth-art" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <span class="deco-a" data-icon="sparkles"></span><span class="deco-b" data-icon="star"></span><span class="deco-c" data-icon="layers"></span>
+      <div class="art-stack">
+        <span class="art-chip chip-a">Good: 6 hari lagi</span>
+        <div class="demo-flip">
+          <div class="demo-inner">
+            <div class="demo-face">Apa itu primary key?</div>
+            <div class="demo-face back">Kolom unik penanda tiap baris.</div>
+          </div>
+        </div>
+        <span class="art-chip chip-b">12 hari beruntun</span>
+      </div>
+      <h2>Atur ulang kata sandimu.</h2>
+      <p>Masukkan emailmu. Tautan reset berlaku 30 menit.</p>
+    </aside>
+    <main class="auth-main">
+      <div class="auth-card">
+        <a class="brand" href="/">
+          <span class="logo" aria-hidden="true"></span>Flashcard AI
+        </a>
+        <h1>Lupa kata sandi</h1>
+        <p class="lead">Masukkan email yang kamu pakai untuk mendaftar.</p>
+        <p id="pesan" class="pesan" role="status" hidden></p>
+        <form id="form-lupa">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" required>
+          <button class="btn btn-primary btn-block" type="submit">Buat tautan reset</button>
+        </form>
+        <p class="auth-links"><a href="/login.html">Kembali ke halaman masuk</a></p>
+      </div>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+  <script src="/auth.js"></script>
+</body>
+</html>

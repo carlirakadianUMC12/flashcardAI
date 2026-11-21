@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buat kartu dari catatan - Flashcard AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header id="nav" class="site-nav"></header>
+
+  <main class="page">
+    <div>
+      <p class="eyebrow">Dengan AI</p>
+      <h1>Buat kartu dari catatan</h1>
+      <p class="lead">Tempel materi kuliahmu. AI menyusun kartunya, dan kamu memeriksanya sebelum disimpan.</p>
+    </div>
+
+    <p id="pesan" class="pesan" role="status" hidden></p>
+
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="judul-buat">
+        <p class="step"><span class="step-no">1</span><strong id="judul-buat">Tempel catatan</strong></p>
+        <form id="form-buat">
+         <label for="file-materi">Unggah file materi (PDF, DOCX, PPTX)</label>
+          <input id="file-materi" type="file"
+            accept=".pdf,.docx,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+          <p id="status-upload" class="meta" hidden></p>
+
+          <label for="catatan">Catatan kuliah</label>
+          <textarea id="catatan" rows="11" maxlength="15000"
+            placeholder="Tempel materi dari catatan atau slide kuliah di sini, atau unggah file di atas."></textarea>
+
+          <div class="dua-kolom">
+            <div>
+              <label for="jumlah">Jumlah kartu</label>
+              <select id="jumlah">
+                <option value="5" selected>5</option>
+                <option value="10">10</option>
+                <option value="15">15</option>
+              </select>
+            </div>
+            <div>
+              <label for="tingkat">Tingkat kesulitan</label>
+              <select id="tingkat">
+                <option value="mudah">Mudah</option>
+                <option value="sedang" selected>Sedang</option>
+                <option value="sulit">Sulit</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="buat" class="btn btn-primary btn-block" type="submit">Buat draf kartu</button>
+        </form>
+        <p id="mode" class="badge" hidden></p>
+      </section>
+
+      <section id="bagian-draf" class="panel" aria-labelledby="judul-draf" hidden>
+        <p class="step"><span class="step-no">2</span><strong id="judul-draf">Periksa dan edit</strong></p>
+        <p class="meta">Draf ini belum disimpan. Ubah atau hapus kartu yang kurang tepat, lalu simpan.</p>
+
+        <label for="pilih-deck">Simpan ke deck</label>
+        <select id="pilih-deck"></select>
+        <p id="info-deck" class="meta" hidden></p>
+
+        <ul id="draf" class="daftar"></ul>
+        <button id="simpan" type="button" class="btn btn-primary btn-block" disabled>Simpan kartu</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+  <script src="/generate.js"></script>
+</body>
+</html>

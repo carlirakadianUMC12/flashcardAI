@@ -117,14 +117,14 @@ async function loadDecks() {
   }
   for (const [i, d] of decks.entries()) {
     const selected = d.id === selectedDeckId;
-    list.append(el("li", { class: `tile deck-c${i % 6}${selected ? " selected" : ""}` },
+    list.append(el("li", { class: `tile deck-c${i % 6}${selected ? " selected" : ""}`, "data-tilt": "7" },
       el("button", {
           type: "button",
           class: "tile-main",
           "aria-pressed": String(selected),
           onclick: () => selectDeck(d.id, d.name),
         },
-        el("span", { class: "tile-ico" }, icon("book")),
+        el("span", { class: "tile-ico" }, cubeMarkup()),
         el("strong", {}, d.name),
         el("span", { class: "meta" }, `${d.card_count} kartu`)),
      el("div", { class: "tile-foot" },

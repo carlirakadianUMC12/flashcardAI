@@ -168,7 +168,7 @@ textarea { resize: vertical; }
   position: relative; overflow: hidden;
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 1.1rem 1rem 1rem; box-shadow: var(--shadow);
-  animation: rise 0.5s ease both;
+  animation: rise 0.5s ease backwards;
 }
 .stat::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
@@ -247,11 +247,13 @@ textarea { resize: vertical; }
 .progres { margin: 0; }
 .stage { perspective: 1400px; }
 .flip {
+  --drag-x: 0deg; --drag-y: 0deg;
   position: relative; display: grid; min-height: 300px;
   transform-style: preserve-3d;
+  transform: rotateX(var(--drag-x)) rotateY(var(--drag-y));
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.flip.is-flipped { transform: rotateY(180deg); }
+.flip.is-flipped { transform: rotateX(var(--drag-x)) rotateY(calc(180deg + var(--drag-y))); }
 .face {
   grid-area: 1 / 1;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
@@ -279,7 +281,7 @@ textarea { resize: vertical; }
   background: var(--surface); color: var(--ink); box-shadow: var(--shadow);
   transition: transform 0.15s ease;
 }
-.rate:hover { transform: translateY(-2px); }
+.rate:hover { translate: 0 -2px; }
 .rate small { font-size: 0.78rem; font-weight: 500; opacity: 0.88; }
 .rate.again { background: var(--danger-soft); color: var(--danger); }
 .rate.hard { background: #ffedd5; color: #9a3412; }
@@ -344,8 +346,8 @@ textarea { resize: vertical; }
 
 /* ---------- Gerak ---------- */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -407,7 +409,7 @@ textarea { resize: vertical; }
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .tile::before { content: ""; height: 8px; background: var(--c); grid-row: 1; margin-bottom: -8px; }
-.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.tile:hover { translate: 0 -3px; box-shadow: var(--shadow); }
 .tile.selected { outline: 3px solid var(--c); outline-offset: -1px; }
 .deck-c0.tile { --c: var(--primary); }
 .deck-c1.tile { --c: var(--teal); }
@@ -526,8 +528,8 @@ body::after { width: 380px; height: 380px; bottom: -140px; left: -100px; backgro
 .stat:nth-child(2) { --accent: var(--sky); --soft: var(--sky-soft); }
 .stat:nth-child(3) { --accent: var(--violet); --soft: var(--violet-soft); }
 .stat:nth-child(4) { --accent: var(--green); --soft: var(--green-soft); }
-.stat { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-.stat:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(38, 31, 54, 0.14); }
+.stat { transition: transform 0.2s ease, translate 0.2s ease, box-shadow 0.2s ease; }
+.stat:hover { translate: 0 -4px; box-shadow: 0 16px 34px rgba(38, 31, 54, 0.14); }
 /* ---------- Format Blok Kode & Inline Code ---------- */
 .inline-code {
   padding: 0.12rem 0.4rem;
@@ -611,7 +613,7 @@ body::after { width: 380px; height: 380px; bottom: -140px; left: -100px; backgro
 .tile-main { padding-right: 3.8rem; }
 .tile-foot .btn-sm { gap: 0.3rem; }
 .tile-foot .btn-sm .ic { width: 0.9em; height: 0.9em; }
-.tile { animation: rise 0.5s ease both; }
+.tile { animation: rise 0.5s ease backwards; }
 .tile:nth-child(2) { animation-delay: 0.06s; }
 .tile:nth-child(3) { animation-delay: 0.12s; }
 .tile:nth-child(4) { animation-delay: 0.18s; }
@@ -620,7 +622,7 @@ body::after { width: 380px; height: 380px; bottom: -140px; left: -100px; backgro
 .rate .ic { width: 22px; height: 22px; margin-bottom: 0.1rem; }
 .rate.good:hover .ic, .rate.easy:hover .ic { animation: pop 0.4s ease; }
 .meter-fill { width: 100%; transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.face.front .tag, .face.back .tag { animation: rise 0.5s ease both; }
+.face.front .tag, .face.back .tag { animation: rise 0.5s ease backwards; }
 .done { position: relative; overflow: hidden; }
 .done-ic {
   display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%;
@@ -709,4 +711,237 @@ body::after { width: 380px; height: 380px; bottom: -140px; left: -100px; backgro
   0%, 84% { opacity: 0; transform: translate(240px, 20px); }
   86% { opacity: 1; }
   94%, 100% { opacity: 0; transform: translate(520px, 120px); }
+}
+
+/* =====================================================================
+   Tampilan 3D interaktif (v4)
+   Latar berkedalaman, kartu mengikuti kursor, kubus deck asli, kartu
+   belajar yang bisa ditarik, dan grafik dengan ketebalan. Semua efek
+   berhenti otomatis saat "reduce motion" aktif.
+   ===================================================================== */
+:root {
+  --depth-shadow: inset 0 1px 0 #ffffff, 0 2px 4px rgba(38, 31, 54, 0.05), 0 14px 32px rgba(38, 31, 54, 0.09);
+  --depth-shadow-lg: inset 0 1px 0 #ffffff, 0 4px 8px rgba(38, 31, 54, 0.07), 0 26px 54px rgba(38, 31, 54, 0.16);
+}
+
+/* Kanvas latar: kartu-kartu melayang di belakang konten. */
+.fx-depth {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+body { isolation: isolate; overflow-x: clip; }
+.page, .auth-shell { position: relative; z-index: 1; }
+
+/* Kartu yang mengikuti kursor. Nilai --rx/--ry/--mx/--my diisi fx3d.js. */
+[data-tilt] {
+  --rx: 0deg; --ry: 0deg; --mx: 0; --my: 0;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.24s ease, box-shadow 0.24s ease;
+  will-change: transform;
+}
+[data-tilt].is-tilting { transition: transform 0.07s linear; }
+[data-tilt]:hover { translate: 0 -3px; box-shadow: var(--depth-shadow-lg); }
+[data-tilt]:active { translate: 0 -1px; }
+
+/* ---------- Kubus 3D ---------- */
+.tile-ico, .hero-cube, .auth-cubes { perspective: 700px; }
+.cube {
+  --size: 34px; --half: 17px;
+  position: relative; display: block; flex: none;
+  width: var(--size); height: var(--size);
+  transform-style: preserve-3d;
+  transform: rotateX(-22deg) rotateY(34deg);
+  animation: cubeSpin 14s linear infinite;
+  transition: scale 0.3s ease;
+}
+.cube-face {
+  position: absolute; inset: 0;
+  border: 1px solid color-mix(in srgb, var(--c, var(--teal)) 45%, white);
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.62), transparent 58%),
+    color-mix(in srgb, var(--c, var(--teal)) 78%, white);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.f-front  { transform: translateZ(var(--half)); }
+.f-back   { transform: rotateY(180deg) translateZ(var(--half)); filter: brightness(0.78); }
+.f-right  { transform: rotateY(90deg) translateZ(var(--half)); filter: brightness(0.9); }
+.f-left   { transform: rotateY(-90deg) translateZ(var(--half)); filter: brightness(0.7); }
+.f-top    { transform: rotateX(90deg) translateZ(var(--half)); filter: brightness(1.14); }
+.f-bottom { transform: rotateX(-90deg) translateZ(var(--half)); filter: brightness(0.6); }
+
+.tile-ico { background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 22%, white), transparent 72%); }
+.tile:hover .tile-ico { transform: rotate(-6deg); }
+.tile:hover .cube { animation-duration: 4.5s; scale: 1.18; }
+
+/* Kubus hiasan di banner beranda. */
+.hero-cube {
+  position: absolute; z-index: 0; right: 30%; top: 12%;
+  width: 128px; height: 128px; display: grid; place-items: center;
+  pointer-events: none; opacity: 0.56;
+  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.38));
+}
+.hero-cube .cube { --size: 86px; --half: 43px; --c: #fbbf24; animation-duration: 24s; }
+
+/* Kubus hiasan di halaman masuk. */
+.auth-cubes { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.auth-cubes .cube { position: absolute; }
+.auth-cubes .cx1 { --size: 52px; --half: 26px; --c: #fbbf24; top: 10%; right: 14%; animation-duration: 20s; }
+.auth-cubes .cx2 { --size: 30px; --half: 15px; --c: #5eead4; top: 46%; left: 7%; animation-duration: 13s; }
+.auth-cubes .cx3 { --size: 40px; --half: 20px; --c: #f9a8d4; bottom: 18%; right: 8%; animation-duration: 17s; }
+.auth-art > h2, .auth-art > p, .auth-art .art-stack { position: relative; z-index: 1; }
+
+/* ---------- Banner beranda ---------- */
+.hero-card {
+  background:
+    radial-gradient(circle at 8% 108%, rgba(109, 40, 217, 0.55), transparent 48%),
+    radial-gradient(circle at 96% -12%, rgba(15, 118, 110, 0.42), transparent 46%),
+    radial-gradient(circle at 72% 42%, rgba(251, 191, 36, 0.1), transparent 42%),
+    #151232;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 64px rgba(21, 18, 50, 0.38);
+}
+.hero-card::after {
+  content: ""; position: absolute; z-index: -1; inset: -35%;
+  background: radial-gradient(circle at 62% 42%, rgba(109, 40, 217, 0.42), transparent 48%);
+  transform: translate3d(calc(var(--mx, 0) * 26px), calc(var(--my, 0) * 20px), 0);
+  transition: transform 0.3s ease-out;
+  pointer-events: none;
+}
+.hero-card[data-tilt]:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 34px 72px rgba(21, 18, 50, 0.44); }
+.hero-decor {
+  transform: translate3d(calc(var(--mx, 0) * -16px), calc(var(--my, 0) * -12px), 0) scale(1.04);
+  transition: transform 0.3s ease-out;
+}
+.hero-text { transform: translate3d(calc(var(--mx, 0) * 6px), calc(var(--my, 0) * 5px), 0); transition: transform 0.3s ease-out; }
+.hero-side { transform: translate3d(calc(var(--mx, 0) * 9px), calc(var(--my, 0) * 7px), 0); transition: transform 0.3s ease-out; }
+.due-big { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 18px 34px rgba(0, 0, 0, 0.24); }
+.streak { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 18px rgba(0, 0, 0, 0.16); }
+
+/* ---------- Panel, statistik, dan deck ---------- */
+.panel, .auth-card {
+  background: linear-gradient(165deg, #ffffff 0%, #fdfaf4 100%);
+  box-shadow: var(--depth-shadow);
+}
+.stat, .tile { box-shadow: var(--depth-shadow); }
+.stat::before { box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 35%, transparent); }
+.stat-icon { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 6px 14px color-mix(in srgb, var(--accent) 18%, transparent); }
+.item, .item-draf {
+  box-shadow: 0 1px 2px rgba(38, 31, 54, 0.05);
+  transition: translate 0.18s ease, box-shadow 0.18s ease;
+}
+.item:hover, .item-draf:hover { translate: 0 -2px; box-shadow: var(--depth-shadow); }
+
+/* ---------- Navigasi ---------- */
+.logo { transform-style: preserve-3d; perspective: 200px; }
+.logo::before { transform: rotate(-12deg) translate(-3px, 1px) translateZ(7px); }
+.logo::after { transform: rotate(7deg) translate(2px, -1px) translateZ(14px); }
+.brand:hover .logo { transform: rotateX(12deg) rotateY(-20deg) rotate(-4deg) scale(1.08); }
+.nav-links a { transition: background 0.18s ease, translate 0.18s ease, box-shadow 0.18s ease; }
+.nav-links a:hover { translate: 0 -1px; box-shadow: 0 2px 8px rgba(38, 31, 54, 0.08); }
+
+/* ---------- Tombol ---------- */
+.btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 0 rgba(38, 31, 54, 0.06);
+  transition: transform 0.15s ease, translate 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn:hover { transform: none; translate: 0 -1px; }
+.btn:active { translate: 0 1px; }
+.btn-primary {
+  background: linear-gradient(180deg, #d4511a 0%, var(--primary) 62%, #b13a08 100%);
+  border-color: #a73709;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 4px 0 #8a2c06, 0 12px 24px rgba(194, 65, 12, 0.25);
+}
+.btn-primary:hover {
+  translate: 0 -1px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 5px 0 #8a2c06, 0 16px 28px rgba(194, 65, 12, 0.3);
+}
+.btn-primary:active { translate: 0 3px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 0 #8a2c06; }
+.btn-ghost { box-shadow: none; }
+
+/* ---------- Grafik 3D ---------- */
+.grafik { perspective: 900px; }
+.kolom { transform-style: preserve-3d; }
+.bar-vert {
+  position: relative;
+  background: linear-gradient(180deg, #f3ebdd, #e9dfcd);
+  box-shadow: inset 0 2px 5px rgba(38, 31, 54, 0.08);
+}
+.bar-vert-isi { position: relative; box-shadow: 0 2px 8px color-mix(in srgb, var(--bar) 30%, transparent); }
+.bar-vert-isi::before {
+  content: ""; position: absolute; left: 3px; right: -5px; top: -5px; height: 6px;
+  background: color-mix(in srgb, var(--bar, var(--teal)) 62%, white);
+  border-radius: 4px 4px 0 0;
+  transform: skewX(-42deg); transform-origin: bottom left;
+  pointer-events: none;
+}
+.bar-vert-isi::after {
+  content: ""; position: absolute; top: 1px; bottom: 0; right: -6px; width: 6px;
+  background: color-mix(in srgb, var(--bar, var(--teal)) 72%, #1b142b);
+  border-radius: 0 3px 3px 0;
+  transform: skewY(-38deg); transform-origin: top left;
+  pointer-events: none;
+}
+.kolom:hover .bar-vert-isi { translate: 0 -4px; filter: brightness(1.08); }
+
+/* ---------- Kartu belajar 3D ---------- */
+.stage { perspective: 1500px; }
+.flip {
+  transform-origin: 50% 62%;
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.18s ease, translate 0.18s ease;
+  will-change: transform;
+  cursor: pointer;
+  touch-action: pan-y;
+  animation: cardFloat 7s ease-in-out infinite;
+}
+.flip:hover, .flip:focus-within, .flip.is-flipped, .flip.dragging, .flip.leaving { animation: none; }
+.flip.is-flipped { cursor: default; }
+.flip.dragging { transition: transform 0.08s linear; cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.flip.leaving { opacity: 0; translate: 0 -34px; }
+.face {
+  position: relative; overflow: hidden;
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 0 rgba(38, 31, 54, 0.05), 0 5px 0 #ece2d2, 0 30px 60px rgba(38, 31, 54, 0.18);
+}
+.face::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(420px circle at calc(50% + var(--mx, 0) * 42%) calc(50% + var(--my, 0) * 42%), rgba(255, 255, 255, 0.45), transparent 62%);
+  transition: opacity 0.25s ease;
+}
+.flip:hover .face::before { opacity: 1; }
+.face > * { position: relative; z-index: 1; }
+.rate {
+  translate: 0 0;
+  box-shadow: 0 6px 0 rgba(38, 31, 54, 0.14), 0 14px 26px rgba(38, 31, 54, 0.12);
+  transition: translate 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.rate:hover { translate: 0 -4px; box-shadow: 0 10px 0 rgba(38, 31, 54, 0.13), 0 20px 32px rgba(38, 31, 54, 0.16); }
+.rate:active { translate: 0 2px; box-shadow: 0 2px 0 rgba(38, 31, 54, 0.16); }
+
+/* ---------- Kemunculan saat scroll ---------- */
+.reveal { transform: perspective(900px) translateY(22px) rotateX(6deg); transform-origin: 50% 0%; }
+.reveal.in { transform: none; }
+.pesan { animation: rise 0.35s ease backwards; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+
+@keyframes cubeSpin {
+  from { transform: rotateX(-22deg) rotateY(0deg); }
+  to { transform: rotateX(-22deg) rotateY(360deg); }
+}
+
+/* Kartu belajar mengambang pelan agar kedalaman 3D terlihat sejak awal. */
+@keyframes cardFloat {
+  0%, 100% { rotate: 0 1 0 -2deg; translate: 0 0; }
+  50% { rotate: 0 1 0 2deg; translate: 0 -7px; }
+}
+
+@media (max-width: 1000px) {
+  .hero-cube { display: none; }
+  .hero-text, .hero-side { transform: none; }
+}
+
+/* Di layar sempit, kemunculan tanpa rotasi agar tidak memicu geser mendatar. */
+@media (max-width: 700px) {
+  .reveal { transform: translateY(18px); }
+  .reveal.in { transform: none; }
 }

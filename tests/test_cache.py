@@ -1,5 +1,5 @@
 def test_file_statis_wajib_divalidasi_ulang(anon_client):
-    for path in ("/", "/style.css", "/app.js", "/index.js"):
+    for path in ("/", "/style.css", "/app.js", "/fx3d.js", "/index.js"):
         r = anon_client.get(path)
         assert r.status_code == 200
         assert r.headers["cache-control"] == "no-cache", path

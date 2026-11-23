@@ -18,9 +18,19 @@ Backend: Python (FastAPI + SQLite). Frontend: HTML, CSS, dan JavaScript biasa, t
 ## Tampilan dan gerakan
 
 Ikon SVG bergerak (lonceng bergetar saat ada kartu menunggu, api hari beruntun, piala, bintang berkilau),
-angka dashboard yang naik pelan, grafik berwarna yang tumbuh dari bawah, kubus deck dengan enam warna,
-dan konfeti di akhir sesi belajar. Semua dibuat dengan CSS dan JavaScript biasa tanpa file dari internet.
-Jika sistem operasi mengaktifkan "reduce motion", semua gerakan dimatikan otomatis.
+angka dashboard yang naik pelan, grafik 3D yang tumbuh dari bawah, kubus deck dengan enam warna,
+dan konfeti di akhir sesi belajar.
+
+Lapisan 3D interaktif ditambahkan tanpa pustaka luar:
+
+- **Latar berkedalaman:** kartu-kartu melayang di kanvas yang bergeser mengikuti kursor dan scroll.
+- **Kemiringan mengikuti kursor:** banner, kartu statistik, deck, dan kartu masuk sedikit berputar ke arah kursor.
+- **Kubus deck asli:** setiap deck punya kubus enam sisi yang berputar; kubus hiasan juga muncul di banner dan halaman masuk.
+- **Kartu belajar yang bisa ditarik:** tarik kartu ke segala arah, lalu klik untuk membalik. Tombol penilaian tampil seperti tombol fisik.
+- **Grafik bertingkat:** batang ulasan punya sisi dan atap sehingga terlihat seperti balok.
+
+Semua dibuat dengan CSS dan JavaScript biasa tanpa file dari internet.
+Jika sistem operasi mengaktifkan "reduce motion", semua gerakan 3D dan animasi dimatikan otomatis.
 
 ## Menjalankan (lokal)
 
@@ -109,9 +119,9 @@ app/sm2.py       algoritma SM-2 (fungsi murni)
 app/auth.py      hash kata sandi, sesi, dan token reset
 app/ai.py        generasi kartu: Gemini/OpenAI-compatible, Claude, atau mode demo
 app/schemas.py   validasi input
-static/          halaman (HTML, CSS, JS)
+static/          halaman (HTML, CSS, JS), termasuk fx3d.js untuk efek 3D
 scripts/         skrip data contoh untuk demo
-tests/           tes otomatis (109 tes)
+tests/           tes otomatis (112 tes)
 ```
 
 ## Keamanan dan batasan

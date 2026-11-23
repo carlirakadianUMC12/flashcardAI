@@ -69,6 +69,13 @@ function deckColor(name) {
   return `deck-c${h % 6}`;
 }
 
+// Kubus 3D enam sisi untuk ikon deck dan hiasan. Murni dekorasi (aria-hidden).
+const CUBE_FACES = ["front", "back", "right", "left", "top", "bottom"];
+function cubeMarkup(extra = "") {
+  return el("span", { class: ("cube " + extra).trim(), "aria-hidden": "true" },
+    ...CUBE_FACES.map((face) => el("span", { class: "cube-face f-" + face })));
+}
+
 // Tujuan setelah masuk. Hanya path internal yang diizinkan (cegah pengalihan ke situs lain).
 function safeNext() {
   const next = new URLSearchParams(location.search).get("next");

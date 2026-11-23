@@ -45,6 +45,69 @@ function formatDays(days) {
   return `${days} hari`;
 }
 
+// Kartu belajar bisa ditarik sedikit ke segala arah (efek 3D), lalu diklik
+// untuk membalik. Tarikan kecil tidak dianggap klik agar tidak salah balik.
+function attachCardDrag(card) {
+  let dragging = false;
+  let moved = 0;
+  let startX = 0;
+  let startY = 0;
+
+  card.addEventListener("pointerdown", (ev) => {
+    if (ev.target.closest("button") || prefersReducedMotion()) return;
+    dragging = true;
+    moved = 0;
+    startX = ev.clientX;
+    startY = ev.clientY;
+    card.classList.add("dragging");
+    // Cegah teks pertanyaan ikut tersorot saat kartu ditarik.
+    const selection = window.getSelection();
+    if (selection) selection.removeAllRanges();
+    if (card.setPointerCapture) card.setPointerCapture(ev.pointerId);
+  });
+
+  card.addEventListener("pointermove", (ev) => {
+    const rect = card.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const px = (ev.clientX - rect.left) / rect.width;
+      const py = (ev.clientY - rect.top) / rect.height;
+      card.style.setProperty("--mx", (px * 2 - 1).toFixed(3));
+      card.style.setProperty("--my", (py * 2 - 1).toFixed(3));
+    }
+    if (!dragging) return;
+
+    const dx = ev.clientX - startX;
+    const dy = ev.clientY - startY;
+    moved = Math.max(moved, Math.hypot(dx, dy));
+    const limit = 10;
+    const ry = Math.max(-limit, Math.min(limit, dx / 9));
+    const rx = Math.max(-limit, Math.min(limit, -dy / 9));
+    card.style.setProperty("--drag-y", ry.toFixed(2) + "deg");
+    card.style.setProperty("--drag-x", rx.toFixed(2) + "deg");
+  });
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    card.classList.remove("dragging");
+    card.style.setProperty("--drag-y", "0deg");
+    card.style.setProperty("--drag-x", "0deg");
+  };
+
+  card.addEventListener("pointerup", endDrag);
+  card.addEventListener("pointercancel", endDrag);
+  card.addEventListener("pointerleave", endDrag);
+
+  card.addEventListener("click", (ev) => {
+    if (ev.target.closest("button")) return;
+    if (moved > 8) {
+      moved = 0;
+      return;
+    }
+    reveal();
+  });
+}
+
 async function loadDecks() {
   const decks = await api("/api/decks");
   const select = $("pilih-deck");
@@ -116,6 +179,11 @@ async function rate(value) {
         requeued.add(card.id);
         queue.push(updated);
       }
+    }
+    // Kartu terbang keluar sebelum kartu berikutnya muncul.
+    if (flipEl && !prefersReducedMotion()) {
+      flipEl.classList.add("leaving");
+      await new Promise((done) => setTimeout(done, 180));
     }
     index += 1;
     revealed = false;
@@ -197,6 +265,7 @@ function render() {
       el("p", { class: "jawaban" }, card.answer))
   );
   box.append(flipEl);
+  attachCardDrag(flipEl);
 
   ratingEl = el("div", { class: "rating", hidden: true });
   for (const r of RATINGS) {

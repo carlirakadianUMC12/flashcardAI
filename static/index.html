@@ -12,7 +12,7 @@
   <main class="page">
     <p id="pesan" class="pesan" role="status" hidden></p>
 
-    <section class="hero-card" aria-labelledby="sapaan">
+    <section class="hero-card" aria-labelledby="sapaan" data-tilt="2.5">
            <div class="hero-decor" aria-hidden="true">
         <svg class="sky" viewBox="0 0 800 300" preserveAspectRatio="xMaxYMid slice" focusable="false">
           <g class="drift">
@@ -71,17 +71,17 @@
     <section aria-labelledby="judul-dash" data-reveal>
       <h2 id="judul-dash" class="sr-only">Ringkasan</h2>
       <div class="stat-grid">
-        <div class="stat">
+        <div class="stat" data-tilt="6">
           <span class="stat-icon ic-bell" id="st-bell" data-icon="bell"></span>
           <span class="stat-angka" id="st-due">0</span>
           <span class="meta">kartu jatuh tempo</span>
         </div>
-        <div class="stat">
+        <div class="stat" data-tilt="6">
           <span class="stat-icon ic-bob" data-icon="layers"></span>
           <span class="stat-angka" id="st-total">0</span>
           <span class="meta">total kartu</span>
         </div>
-        <div class="stat">
+        <div class="stat" data-tilt="6">
           <span class="stat-icon ic-wiggle" data-icon="trophy"></span>
           <div class="stat-row">
             <div>
@@ -91,7 +91,7 @@
             <div class="ring" id="st-ring" aria-hidden="true"><span><span id="st-pct">0</span>%</span></div>
           </div>
         </div>
-        <div class="stat">
+        <div class="stat" data-tilt="6">
           <span class="stat-icon ic-pulse" data-icon="target"></span>
           <span class="stat-angka" id="st-rate">-</span>
           <span class="meta">jawaban benar, 7 hari</span>
@@ -138,6 +138,7 @@
   </main>
 
   <script src="/app.js"></script>
+  <script src="/fx3d.js"></script>
   <script src="/index.js"></script>
 </body>
 </html>

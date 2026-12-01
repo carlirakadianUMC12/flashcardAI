@@ -22,4 +22,4 @@ COPY server/src ./server/src
 COPY --from=client-build /app/client/dist ./client/dist
 
 EXPOSE 4000
-CMD ["node", "server/src/index.js"]
+CMD ["node", "--max-old-space-size=192", "server/src/index.js"]

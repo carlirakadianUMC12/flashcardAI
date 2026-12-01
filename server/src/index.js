@@ -75,13 +75,20 @@ app.use((err, _req, res, _next) => {
 });
 
 async function main() {
-  await connectDb();
-const server = app.listen(PORT, "0.0.0.0", () => {
-    console.log(`[server] API berjalan di http://localhost:${PORT}`);
+  // Buka port HTTP terlebih dahulu agar health check platform cloud langsung lolos
+  const server = app.listen(PORT, "0.0.0.0", () => {
+    console.log(`[server] API berjalan di http://0.0.0.0:${PORT}`);
     if (!fs.existsSync(CLIENT_DIST)) {
       console.log("[server] UI belum di-build. Jalankan 'npm run dev' di folder client.");
     }
   });
+
+  // Hubungkan ke MongoDB setelah port aktif
+  try {
+    await connectDb();
+  } catch (err) {
+    console.error("[server] Peringatan: gagal konek MongoDB saat startup:", err.message);
+  }
 
   const shutdown = async (signal) => {
     console.log(`\n[server] ${signal} diterima, menutup...`);
@@ -93,4 +100,7 @@ const server = app.listen(PORT, "0.0.0.0", () => {
   process.on("SIGTERM", () => shutdown("SIGTERM"));
 }
 
-main().catch(() => process.exit(1));
+main().catch((err) => {
+  console.error("[server] Fatal startup error:", err);
+  process.exit(1);
+});

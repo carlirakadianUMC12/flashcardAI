@@ -1,0 +1,15 @@
+# MongoDB lokal untuk pengembangan.
+# Jalankan:  docker compose up -d
+# Lalu set MONGODB_URI=mongodb://127.0.0.1:27017/flashcard_ai di .env
+services:
+  mongo:
+    image: mongo:7
+    container_name: flashcard-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

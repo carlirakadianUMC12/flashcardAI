@@ -1,5 +1,23 @@
-.venv/
-__pycache__/
-*.db
+# Node.js & Build
+node_modules/
+client/dist/
+*.log
+
+# Environment & Rahasia (Jangan pernah di-push!)
 .env
+.env.*
+server/.env
+server/.env.*
+
+# Python Legacy & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
 .pytest_cache/
+*.db
+*.sqlite3
+
+# Sistem Operasi & Editor
+.DS_Store
+Thumbs.db

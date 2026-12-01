@@ -1,0 +1,21 @@
+{
+  "name": "flashcard-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Flashcard AI - React + Express + MongoDB",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "demo:memory": "npm --prefix server run demo:memory",
+    "seed": "npm --prefix server run seed",
+    "smoke": "npm --prefix server run smoke"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^6.5.438"
+  }
+}
